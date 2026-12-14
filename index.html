@@ -23,6 +23,13 @@ button,input{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<style>
+.subj{background:var(--ink);padding:8px max(5vw,16px)}
+.subj .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.subj a{color:var(--bg);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.subj a[aria-current=page]{background:var(--red);color:#fff}
+</style>
+<nav class="subj" aria-label="과목"><div class="wrap"><a href="./" aria-current=page>서비스업의 이해</a><a href="mobile/index.html">모바일프로그래밍</a></div></nav>
 
 <style>
 .top{background:var(--panel)}

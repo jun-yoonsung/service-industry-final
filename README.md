@@ -1,5 +1,4 @@
-# 서비스업의 이해 기말 대비
+# 기말 대비 정리
 
-9·11~16·18장 핵심 개념과 예상문제 정리.
-
-https://jun-yoonsung.github.io/service-industry-final/
+- 서비스업의 이해: https://jun-yoonsung.github.io/service-industry-final/
+- 모바일프로그래밍: https://jun-yoonsung.github.io/service-industry-final/mobile/
