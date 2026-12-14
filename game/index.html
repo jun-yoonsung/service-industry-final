@@ -210,7 +210,7 @@ const C=[
 ["4","노멀맵 (Normal Map)","표면 법선 방향을 RGB 색으로 저장한 텍스처. 폴리곤을 늘리지 않고 울퉁불퉁한 요철과 디테일 표현"],
 ["4","조명 종류","DirectionalLight3D(태양광, 평행광), OmniLight3D(전구, 모든 방향 점광원), SpotLight3D(손전등, 원뿔 모양). 2D는 PointLight2D, DirectionalLight2D"],
 ["4","카메라 절두체 (Frustum)","카메라가 볼 수 있는 잘린 피라미드 모양 공간. near와 far 평면 사이만 렌더링하고 밖은 그리지 않음(컬링)"],
-["4","카메라 속성 (Camera3D)","Projection(원근 Perspective / 직교 Orthogonal), FOV(시야각, 기본 75), Near(0.05), Far(4000), Current(현재 카메라)"]
+["4","카메라 속성 (Camera3D)","Projection(원근 Perspective / 직교 Orthogonal), FOV(시야각, 기본 75), Near(0.05), Far(4000), Current(현재 카메라)"],
 ];
 const tbl=(h,r)=>`<div class="tw"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const Q=[
