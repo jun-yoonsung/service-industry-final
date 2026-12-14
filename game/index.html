@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임프로그래밍 기말 대비</title>
+<meta name="claude:search" content="게임프로그래밍(고도 엔진, Godot 4) 기말고사 대비 공부 페이지. 바디 종류, _physics_process, 댐핑, AnimationPlayer, 파티클, 기즈모, 조명, 카메라, 메시, PBR, 머티리얼, 노멀맵 개념을 카드로 외우고, 연습문제와 예상문제의 답을 펼쳐 본다. 암기 카드와 문제집 형태.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--panel:light-dark(#d5dbe0,#16191c);--soft:light-dark(#eef1f3,#1c2024);--ink:light-dark(#111315,#eceff1);--mute:light-dark(#4f585f,#a3acb3);--line:light-dark(#c3cad0,#2c3237);--red:#e8251a;--redsoft:light-dark(#fde6e4,#3a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans KR",sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:6.5em!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700;color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.subj{background:var(--ink);padding:8px max(5vw,16px)}
+.subj .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.subj a{color:var(--bg);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.subj a[aria-current=page]{background:var(--red);color:#fff}
+</style>
+<nav class="subj" aria-label="과목"><div class="wrap"><a href="../index.html">서비스업의 이해</a><a href="../mobile/index.html">모바일프로그래밍</a><a href="../game/index.html" aria-current=page>게임프로그래밍</a></div></nav>
+
+<style>
+.top{background:var(--panel)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.top h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+.top p{margin:12px 0 0;color:var(--mute);max-width:36em}
+.dd{display:flex;align-items:baseline;gap:14px;margin-top:22px}
+.dd b{font:700 clamp(56px,9vw,96px)/1 "Inter Tight",sans-serif;color:var(--red)}
+.dd span{color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid var(--ink)}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:16px}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts strong{font-size:clamp(18px,2.2vw,22px)}
+.facts .wide{grid-column:1/-1}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>게임프로그래밍 기말 대비</h1>
+      <p>수업 시간에 공개된 시험 문제 주제 17개와 연습문제, 강의 슬라이드를 바탕으로 고도(Godot 4) 핵심 개념을 정리했습니다.</p>
+      <div class="dd"><b>17</b><span>시험 문제 주제</span></div>
+    </div>
+    <div class="facts">
+      <div><small>과목</small><strong>게임프로그래밍</strong></div>
+      <div><small>엔진</small><strong>Godot 4 · GDScript</strong></div>
+      <div><small>시험 일시</small><strong>공지 확인</strong></div>
+      <div><small>연습문제</small><strong>객관식 12문제</strong></div>
+      <div class="wide"><small>시험 문제 주제</small><strong>스프라이트 시트 · 총알 · 좌표계 · 바디 종류 · _physics_process · Damp · AnimationPlayer · 파티클 · 기즈모 · 조명 · 카메라 절두체 · 카메라 속성 · 조명 종류 · 메시 · PBR · 머티리얼 · 노멀맵</strong></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+.chips button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--soft);border-radius:999px;cursor:pointer;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{flex:1 1 200px;min-height:44px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tog{min-height:44px;padding:0 14px;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:10px;cursor:pointer;font-weight:700}
+.tog[aria-pressed=true]{background:var(--red);color:#fff}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<nav class="bar" aria-label="필터">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="장 선택"></div>
+    <input id="q" type="search" placeholder="검색 (예: RigidBody, 댐핑, 노멀맵)" aria-label="검색">
+    <button class="tog" id="hide" aria-pressed="false">정의 가리기</button>
+  </div>
+</nav>
+
+<style>
+.sec h2{font-size:clamp(26px,3.4vw,36px)}
+.sec .lead{color:var(--mute);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--soft);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card .ch{font:700 13px "Inter Tight",sans-serif;color:var(--red)}
+.card h3{font-size:18px}
+.card p{margin:0;font-size:15.5px}
+.card .def{transition:filter .2s}
+body.hid .card .def{filter:blur(6px);cursor:pointer;user-select:none}
+body.hid .card.show .def{filter:none}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer;min-height:36px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.card.done{background:transparent;outline:1px dashed var(--line)}
+.prog{display:flex;align-items:center;gap:12px;margin:-8px 0 20px;font-size:14px;color:var(--mute)}
+.prog i{flex:1;max-width:320px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--red)}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section class="band sec" id="concepts">
+  <div class="wrap">
+    <h2>핵심 개념</h2>
+    <p class="lead">정의 가리기를 켜면 정의가 흐려집니다. 카드를 누르면 정답이 보이고, 외운 카드는 체크해 두세요.</p>
+    <div class="prog"><span id="pt">0 / 0 외움</span><i><b id="pb"></b></i></div>
+    <div class="grid" id="cg"></div>
+  </div>
+</section>
+
+<style>
+.qs{background:var(--panel)}
+.qlist{display:grid;gap:10px}
+details{background:var(--bg);border-radius:14px;border:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .n{font:700 14px "Inter Tight",sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;white-space:nowrap}
+summary .t{font-weight:700;font-size:17px}
+summary .pm{font:700 22px/1 "Inter Tight",sans-serif;color:var(--red)}
+details[open] summary .pm{transform:rotate(45deg)}
+.ans{padding:0 18px 18px;border-top:1px solid var(--line);margin-top:-2px}
+.ans p,.ans li{font-size:15.5px}
+.ans ul,.ans ol{padding-left:1.3em;margin:12px 0}
+.ans .tw{overflow-x:auto;margin:12px 0}
+.ans table{border-collapse:collapse;width:100%;font-size:15px}
+.ans th,.ans td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ans th{background:var(--soft);font-weight:700}
+.ans pre{background:var(--soft);border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:12px 0}
+.ans code,.card code{font:0.92em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
+.ans .opts{margin:4px 0 10px;padding-left:1.4em}
+.ans .todo{background:var(--redsoft);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
+.qtools{display:flex;gap:8px;margin:-8px 0 18px;flex-wrap:wrap}
+.qtools button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;border-radius:10px;cursor:pointer;font-weight:500}
+</style>
+<section class="band sec qs" id="questions">
+  <div class="wrap">
+    <h2>예상문제와 모범 답안</h2>
+    <p class="lead">연습문제는 수업 슬라이드에 나온 객관식 문제이고, 예상문제는 시험 문제 주제 17개에서 뽑았습니다. 답을 먼저 떠올리고 펼쳐 보세요.</p>
+    <div class="qtools"><button id="openall">모두 펼치기</button><button id="closeall">모두 접기</button></div>
+    <div class="qlist" id="ql"></div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:3px solid var(--ink)}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.foot h3{font-size:20px;margin-bottom:10px}
+.foot ul{margin:0;padding-left:1.2em}
+.foot li{margin:4px 0}
+.foot p{color:var(--mute);font-size:14px;margin:0}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <h3>헷갈리기 쉬운 짝</h3>
+      <ul>
+        <li>_process(매 프레임) vs _physics_process(고정 물리 틱) vs _integrate_forces(RigidBody 물리 상태 직접 수정)</li>
+        <li>StaticBody2D(안 움직임) vs RigidBody2D(물리 엔진) vs CharacterBody2D(코드로 직접) vs Area2D(겹침 감지만)</li>
+        <li>선형 댐핑(이동 속도 감소) vs 각도 댐핑(회전 속도 감소)</li>
+        <li>Layer(나는 어느 그룹) vs Mask(어느 그룹과 충돌을 감지)</li>
+        <li>로컬 좌표(부모 기준) vs 글로벌 좌표(화면 기준). 3D 전방은 -Z</li>
+      </ul>
+    </div>
+    <div>
+      <h3>참고</h3>
+      <p>강의 슬라이드 사진과 연습문제를 기준으로 정리했습니다. 사진에 설명 슬라이드가 없던 주제(스프라이트 시트, 카메라 절두체·속성, 조명 종류, PBR, 머티리얼, 노멀맵)는 고도 엔진의 일반 개념으로 채웠으니 교재와 한 번 맞춰 보세요.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const C=[
+["1","노드 (Node)","고도에서 게임을 이루는 최소 기능 단위. 모든 객체와 기능이 노드이고 트리 구조로 계층을 이룸"],
+["1","씬 (Scene)","노드들을 트리로 묶어 .tscn 파일로 저장한 단위. 최상단 노드가 루트 노드"],
+["1","인스턴스화 (Instantiation)","미리 만든 씬(.tscn)을 다른 씬 안에 자식으로 불러와 재사용하는 것"],
+["1","_ready()","노드와 모든 자식이 씬 트리에 들어온 뒤 딱 한 번 호출. 초기 설정에 사용. _init()은 메모리에 생성될 때 호출"],
+["1","GDScript 정적 타입","var 이름: 타입 = 값. 예: var speed: float = 50.5"],
+["1","로컬 / 글로벌 좌표계","로컬(position)은 부모 기준, 글로벌(global_position)은 화면·월드 기준. 부모 (100,100) + 자식 (50,50) → 글로벌 (150,150)"],
+["1","3D 좌표계","Y축이 위. 노드와 카메라의 로컬 전방(Forward)은 -Z"],
+["1","자동 로드 (Autoload)","씬이 바뀌면 씬 안의 변수는 사라짐. 씬을 넘어 데이터를 유지하려고 전역으로 등록하는 스크립트(game_state.gd)"],
+["2","StaticBody2D","정적 바디. 충돌 반응에는 참여하지만 물리 엔진으로 움직이지 않음. 벽, 지면"],
+["2","RigidBody2D","물리 바디. 물리 엔진이 중력, 질량, 충돌, 튕김, 회전을 자동으로 계산"],
+["2","CharacterBody2D","충돌에 참여하지만 물리 엔진은 쓰지 않고 움직임을 코드로 구현. move_and_slide()로 플레이어처럼 정밀 제어"],
+["2","Area2D","밀어내는 충돌 없이 영역에 들어왔는지(Overlap)만 감지. body_entered, area_entered 시그널. 아이템 범위, 포탈"],
+["2","CollisionShape2D","충돌 영역의 모양(Shape)을 정의하는 자식 노드"],
+["2","_physics_process(delta)","고정 시간마다 물리 연산과 이동 로직을 처리하는 엔진 내장 가상 함수. delta = 1/물리 틱. _process는 매 프레임"],
+["2","_integrate_forces(state)","RigidBody 물리의 내부 계산에서 매 물리 스텝마다 호출되는 물리 전용 콜백. 물리 상태를 안전하게 직접 수정하거나 접촉 정보 조회 (화면 휘감기)"],
+["2","글로벌 물리 속성","프로젝트 설정 → 일반 → 물리 2D. 기본 중력 980, 방향 아래(0, 1). 우주 게임은 중력 0"],
+["2","선형 댐핑 / 각도 댐핑","선형 댐핑(Linear Damp)은 바디의 이동 속도 감소량, 각도 댐핑(Angular Damp)은 회전 속도 감소량"],
+["2","솔버 (Solver)","물리 연산의 정밀도. 반복 횟수가 많을수록 정확"],
+["2","Layer / Mask","Layer는 이 노드가 어느 그룹인지, Mask는 이 노드가 어느 Layer와의 충돌을 감지할지"],
+["2","콜리전 레이어 이름","프로젝트 설정 → 레이어 이름 → 2D 물리. 예: 1 environment, 2 player, 3 enemies, 4 items"],
+["3","스프라이트 시트","캐릭터 동작 프레임 여러 장을 한 장의 이미지에 격자로 모은 것. Sprite2D의 Hframes·Vframes로 나누고 frame 값을 바꿔 재생"],
+["3","픽셀 아트 설정","프로젝트 설정 → 렌더링/텍스처 → 디폴트 텍스처 필터 Nearest (흐려지지 않게)"],
+["3","총알 발사 구조","Shoot 액션마다 Bullet 씬 인스턴스 생성. 플레이어 자식이면 함께 움직이므로 루트 노드의 자식으로 넣어 독립. Muzzle(Marker2D)에서 스폰, GunCooldown(Timer)로 연사 간격"],
+["3","AnimationPlayer","타임라인에 따라 노드 속성 변화, 함수 호출, 사운드 재생 등을 기록하고 재생하는 만능 애니메이션 플레이어"],
+["3","AnimationPlayer 특징 5가지","라이브러리(여러 애니메이션 보관), 트랙(무엇을 바꿀지), 키프레임(특정 시간의 값), 보간(키프레임 사이 부드럽게/끊기게), 스냅(프레임 간격을 일정하게)"],
+["3","파티클","불꽃, 연기, 눈, 비, 먼지, 마법 등 입자 효과. CPUParticles2D/3D, GPUParticles2D/3D"],
+["3","CPU vs GPU 파티클","CPU는 오래된 기기·웹에서 안정적이지만 amount·lifetime이 커지면 부하. 수천 개 이상이나 복잡한 이펙트는 GPU가 유리"],
+["4","기즈모 (Gizmo)","게임 화면에는 렌더링되지 않는 편의용 시각 장치. 3D 뷰포트에서 이동·회전·크기 조절, 카메라·조명·콜라이더 영역 표시"],
+["4","메시 (Mesh)","3차원 모양을 수학적으로 묘사한 꼭짓점(vertex)의 집합. 꼭짓점, 모서리(edge), 면(face/polygon)으로 구성"],
+["4","2D와 3D 표시 방식","2D는 Sprite2D의 Texture로, 3D는 메시, 셰이더, PBR 머티리얼, 노멀맵으로 표시"],
+["4","머티리얼 (Material)","메시 표면이 어떻게 보일지(색, 질감, 반사, 투명도) 정하는 설정. 고도는 StandardMaterial3D"],
+["4","PBR","Physically Based Rendering, 물리 기반 렌더링. 빛이 실제 재질에 반사되는 방식을 흉내 냄. 알베도(색), 메탈릭, 러프니스(거칠기), 노멀맵"],
+["4","노멀맵 (Normal Map)","표면 법선 방향을 RGB 색으로 저장한 텍스처. 폴리곤을 늘리지 않고 울퉁불퉁한 요철과 디테일 표현"],
+["4","조명 종류","DirectionalLight3D(태양광, 평행광), OmniLight3D(전구, 모든 방향 점광원), SpotLight3D(손전등, 원뿔 모양). 2D는 PointLight2D, DirectionalLight2D"],
+["4","카메라 절두체 (Frustum)","카메라가 볼 수 있는 잘린 피라미드 모양 공간. near와 far 평면 사이만 렌더링하고 밖은 그리지 않음(컬링)"],
+["4","카메라 속성 (Camera3D)","Projection(원근 Perspective / 직교 Orthogonal), FOV(시야각, 기본 75), Near(0.05), Far(4000), Current(현재 카메라)"]
+];
+const tbl=(h,r)=>`<div class="tw"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const Q=[
+["1",'[연습] 고도에서 게임의 기본 구성 요소이며 트리 구조로 계층을 이루는 최소 기능 단위는?',`<ol type="A" class="opts"><li>노드 (Node)</li><li>씬 (Scene)</li><li>컴포넌트</li><li>스크립트</li></ol><p><b>정답: A. 노드</b></p><p>모든 객체와 기능은 노드 단위로 만들어지고 트리 구조로 조립됩니다.</p>`],
+["1",'[연습] 씬을 구성할 때 트리 최상단에 있으며 씬의 진입점이 되는 노드는?',`<ol type="A" class="opts"><li>자식 노드</li><li>루트 노드</li><li>싱글톤 노드</li><li>페어런트 노드</li></ol><p><b>정답: B. 루트 노드</b></p><p>씬 전체를 대표하고 시작점이 되는 노드입니다.</p>`],
+["1",'[연습] 미리 만든 씬(.tscn)을 다른 씬의 자식으로 불러와 재사용하는 과정은?',`<ol type="A" class="opts"><li>인스턴스화</li><li>베이킹</li><li>직렬화</li><li>오버라이드</li></ol><p><b>정답: A. 인스턴스화</b></p><p>총알도 Bullet 씬을 인스턴스화해서 만듭니다.</p>`],
+["1",'[연습] GDScript에서 정적 타입으로 float 변수 speed를 50.5로 선언하는 문법은?',`<ol type="A" class="opts"><li>float speed = 50.5</li><li>let speed : float = 50.5</li><li>var speed: float = 50.5</li><li>speed: float = 50.5</li></ol><p><b>정답: C. var speed: float = 50.5</b></p><p>var로 시작하고 이름 뒤에 콜론(:)과 타입을 씁니다.</p>`],
+["1",'[연습] 노드가 씬 트리에 완전히 들어오고 자식까지 준비됐을 때 딱 한 번 호출되는 함수는?',`<ol type="A" class="opts"><li>_process(delta)</li><li>_physics_process(delta)</li><li>_init()</li><li>_ready()</li></ol><p><b>정답: D. _ready()</b></p><p>_process는 매 프레임, _physics_process는 고정 물리 주기, _init은 메모리에 생성될 때 호출됩니다.</p>`],
+["1",'[연습] 부모 노드 Position이 (100, 100), 자식 노드 Position이 (50, 50)일 때 자식의 화면(Global) 절대 위치는?',`<ol type="A" class="opts"><li>(50, 50)</li><li>(100, 100)</li><li>(150, 150)</li><li>(5000, 5000)</li></ol><p><b>정답: C. (150, 150)</b></p><p>자식의 position은 부모 기준(로컬)이라 글로벌 위치는 부모 + 자식입니다.</p>`],
+["1",'[연습] 3D에서 노드가 기본적으로 전방(Forward)으로 삼는 로컬 축은?',`<ol type="A" class="opts"><li>+X (오른쪽)</li><li>+Y (위쪽)</li><li>-Z (앞쪽)</li><li>+Z (뒤쪽)</li></ol><p><b>정답: C. -Z</b></p><p>고도 3D 좌표계에서 카메라는 기본적으로 -Z 방향을 봅니다.</p>`],
+["2",'[연습] 플레이어처럼 스크립트로 속도를 직접 제어하고 벽 충돌·미끄러짐을 처리하는 2D 물리 노드는?',`<ol type="A" class="opts"><li>RigidBody2D</li><li>CharacterBody2D</li><li>StaticBody2D</li><li>Area2D</li></ol><p><b>정답: B. CharacterBody2D</b></p><p>move_and_slide()로 직접 입력에 따른 이동과 충돌을 처리합니다. (같은 내용의 문제가 두 번 나왔어요)</p>`],
+["2",'[연습] 밀어내는 충돌 없이 영역에 들어왔는지(Overlap)만 감지할 때 쓰는 노드는?',`<ol type="A" class="opts"><li>CollisionShape2D</li><li>RigidBody2D</li><li>Area2D</li><li>CharacterBody2D</li></ol><p><b>정답: Area2D</b></p><p>body_entered, area_entered 시그널로 아이템 획득 범위, 포탈, 체크포인트를 만듭니다. CollisionShape2D는 모양만 정의하는 보조 노드라 오답이에요.</p>`],
+["2",'[연습] RigidBody2D에 대한 설명으로 가장 올바른 것은?',`<ol type="A" class="opts"><li>중력, 질량, 마찰력 등 물리 엔진 시뮬레이션으로 위치와 속도가 자동 계산된다</li><li>스크립트에서 position을 매 프레임 직접 수정하는 것이 권장된다</li><li>키보드 입력을 move_and_slide()로 이동시키는 데 특화되어 있다</li><li>물리적인 충돌 판정을 지원하지 않는다</li></ol><p><b>정답: A</b></p><p>RigidBody2D는 물리 엔진의 지배를 받아 힘, 중력, 충돌이 자동 시뮬레이션됩니다.</p>`],
+["2",'[연습] 물리 설정에서 Layer와 Mask의 차이로 가장 적절한 것은?',`<ol type="A" class="opts"><li>Layer는 3D, Mask는 2D에서만 쓴다</li><li>Mask 값이 높을수록 물리 연산이 빨라진다</li><li>Layer는 이 노드가 어떤 그룹인지, Mask는 어떤 Layer와의 충돌을 감지할지 나타낸다</li><li>둘은 같은 기능이다</li></ol><p><b>정답: C</b></p><p>슬라이드 사진에 정답 표시가 없어서 일반 개념으로 고른 답이에요.</p>`],
+["4",'[연습] 태양광처럼 무한한 거리에서 평행하게 빛을 쏘아 그림자를 만드는 라이트 노드는?',`<ol type="A" class="opts"><li>OmniLight3D</li><li>DirectionalLight3D</li><li>SpotLight3D</li><li>PointLight2D</li></ol><p><b>정답: B. DirectionalLight3D</b></p><p>평행광을 담당해 태양빛을 표현할 때 표준으로 씁니다.</p>`],
+["3","[예상] 스프라이트 시트란 무엇이며 고도에서 어떻게 사용하나요?",`<p>캐릭터의 동작 프레임 여러 장을 한 장의 이미지에 격자로 모은 것입니다.</p><ul><li>Sprite2D의 Animation 속성에서 <code>Hframes</code>(가로 칸 수), <code>Vframes</code>(세로 칸 수)로 나눔</li><li><code>frame</code> 값을 바꾸면 해당 칸이 보임. AnimationPlayer의 frame 트랙에 키프레임을 찍어 재생</li><li>폭발 애니메이션 예: 길이 0.64초, 스냅 0.01</li></ul>`],
+["3","[예상] 총알을 발사할 때 Bullet 인스턴스를 플레이어의 자식이 아니라 루트 노드의 자식으로 넣는 이유는?",`<ul><li>Shoot 액션을 누를 때마다 Bullet 씬의 인스턴스를 생성</li><li>플레이어의 자식으로 만들면 플레이어와 함께 이동하고 회전해서 독립적으로 날아가지 못함</li><li>그래서 루트 노드의 자식으로 넣어 독립 시행 (글로벌 좌표계 기준으로 움직임)</li><li>총구: 플레이어 씬에 Marker2D를 추가해 Muzzle로 이름 바꾸고 Position (50, 0). Timer를 추가해 GunCooldown으로 연사 간격 조절</li></ul>`],
+["2","[예상] StaticBody2D, RigidBody2D, CharacterBody2D의 차이를 설명하시오.",`<div class="tw"><table class="stack"><thead><tr><th>바디</th><th>물리 엔진</th><th>설명</th></tr></thead><tbody><tr><td>StaticBody2D</td><td>X</td><td>충돌 반응에만 참여. 벽, 지면처럼 움직임이 필요 없는 오브젝트</td></tr><tr><td>RigidBody2D</td><td>O</td><td>물리 엔진이 충돌, 튕김, 회전, 중력 등을 계산</td></tr><tr><td>CharacterBody2D</td><td>X</td><td>모든 움직임과 충돌 반응을 코드로 직접 구현. 아케이드식 물리, 정밀 제어가 필요한 캐릭터</td></tr></tbody></table></div><p>참고: Area2D는 충돌 없이 겹침만 감지합니다.</p>`],
+["2","[예상] _physics_process(delta)의 역할과 delta의 의미는?",`<ul><li>고정 시간마다 물리 연산과 이동 로직을 처리하는 엔진 내장 가상 함수</li><li>delta = 1 / 물리 틱 (기본 초당 60틱이면 약 0.0167초)</li><li>_process(delta)는 매 프레임 호출되어 입력 받기(get_input) 등에 사용</li></ul><pre>func _process(delta):
+    get_input()
+
+func _physics_process(delta):
+    constant_force = thrust
+    constant_torque = rotation_dir * spin_power</pre>`],
+["2","[예상] _integrate_forces(state)는 언제 쓰나요?",`<ul><li>RigidBody 물리의 내부 계산에서 매 물리 스텝마다 호출되는 물리 전용 콜백 함수</li><li>물리 시뮬레이션 중 물리 상태를 안전하게 직접 수정하거나 접촉 정보를 조회할 때 재정의</li><li>예: 화면 휘감기(screen wrap). 일반 _process, _physics_process에서 위치를 바꾸면 물리 연산과 엉키거나 무시될 수 있음</li></ul><pre>func _integrate_forces(physics_state):
+    var xform = physics_state.transform
+    xform.origin.x = wrapf(xform.origin.x, 0, screensize.x)
+    xform.origin.y = wrapf(xform.origin.y, 0, screensize.y)
+    physics_state.transform = xform</pre>`],
+["2","[예상] 선형 댐핑과 각도 댐핑(Damp)을 설명하시오.",`<ul><li>선형 댐핑(Linear Damp): 바디의 이동 속도 감소량</li><li>각도 댐핑(Angular Damp): 바디의 회전 속도 감소량</li><li>위치: 프로젝트 설정 → 일반 → 물리 2D (고급 설정). 화면 예시 값은 디폴트 선형 댐핑 0.1, 각도 댐핑 1.0</li><li>같은 곳에서 기본 중력 980(방향 아래), 솔버(물리 연산 정밀도)도 설정. 우주 게임은 중력 0</li></ul>`],
+["3","[예상] AnimationPlayer의 정의와 특징을 쓰시오.",`<p>시간의 흐름(타임라인)에 따라 노드들의 속성 값 변화, 함수 호출, 사운드 재생 등을 기록하고 재생하는 만능 애니메이션 플레이어입니다.</p><ol><li>라이브러리: 하나의 플레이어 안에 여러 애니메이션을 두고 골라 재생</li><li>트랙: 무엇을 시간에 따라 바꿀지 정함 (이미지, 색상, 위치, 각도, 알파 값)</li><li>키프레임: 타임라인의 특정 시간에 찍는 값의 기록</li><li>보간: 키프레임 사이를 자동으로 부드럽게 잇거나 딱딱 끊어지게 함</li><li>스냅: 이미지 하나의 재생 시간으로 프레임 간격이나 타이밍을 일정하게 맞춤</li></ol>`],
+["3","[예상] 파티클의 개념과 CPU·GPU 파티클의 차이는?",`<ul><li>불꽃, 연기, 눈, 비, 먼지, 마법 이펙트 같은 입자 효과</li><li>CPUParticles2D/3D, GPUParticles2D/3D 모두 지원</li><li>CPU 모드: 오래된 기기나 웹처럼 GPU 파티클 지원이 제한될 때 안정적. 성능은 GPU가 더 좋음. 파티클 수(amount)와 lifetime이 커지면 CPU 부하 증가</li><li>수천 개 이상의 파티클이나 복잡한 이펙트는 GPU 파티클이 유리</li></ul>`],
+["4","[예상] 기즈모(Gizmo)란?",`<p>실제 게임 화면에는 렌더링되지 않지만 작업자가 직관적으로 만질 수 있는 편의용 시각 장치입니다. 3D 뷰포트에서 오브젝트를 이동(Move), 회전(Rotate), 크기 조절(Scale)하거나 카메라, 조명, 콜라이더 영역을 시각적으로 보여 주는 조작 핸들과 보조 아이콘입니다.</p>`],
+["4","[예상] 조명의 종류를 쓰시오.",`<div class="tw"><table class="stack"><thead><tr><th>노드</th><th>특징</th><th>예</th></tr></thead><tbody><tr><td>DirectionalLight3D</td><td>무한히 먼 곳에서 오는 평행광</td><td>태양</td></tr><tr><td>OmniLight3D</td><td>한 점에서 모든 방향으로 퍼지는 점광원</td><td>전구, 횃불</td></tr><tr><td>SpotLight3D</td><td>한 점에서 원뿔 모양으로 비추는 빛</td><td>손전등, 무대 조명</td></tr></tbody></table></div><p>2D에는 PointLight2D, DirectionalLight2D가 있습니다.</p>`],
+["4","[예상] 카메라 절두체(Frustum)란?",`<p>카메라가 볼 수 있는 공간으로, 피라미드의 윗부분을 잘라낸 모양입니다. 가까운 평면(Near)과 먼 평면(Far) 사이, 시야각(FOV) 안에 있는 물체만 렌더링하고 밖에 있는 물체는 그리지 않아(절두체 컬링) 성능을 아낍니다.</p>`],
+["4","[예상] 카메라(Camera3D)의 주요 속성은?",`<ul><li>Projection: 원근(Perspective, 멀수록 작게) 또는 직교(Orthogonal, 거리와 관계없이 같은 크기)</li><li>FOV: 시야각 (기본 75도)</li><li>Near / Far: 렌더링할 최소·최대 거리 (기본 0.05 / 4000). 절두체를 정함</li><li>Current: 여러 카메라 중 지금 쓰는 카메라</li></ul>`],
+["4","[예상] 메시(Mesh)란?",`<ul><li>3차원 모양을 수학적으로 묘사한 것. 꼭짓점(vertex, 정점)의 집합</li><li>꼭짓점: 3개 이상의 모서리(edge) 또는 면(face/polygon)이 만나는 자리</li><li>2D는 Sprite2D의 Texture로, 3D는 메시, 셰이더, PBR 머티리얼, 노멀맵으로 표시</li></ul>`],
+["4","[예상] 머티리얼, PBR, 노멀맵을 설명하시오.",`<ul><li>머티리얼(Material): 메시 표면이 어떻게 보일지(색, 질감, 반사, 투명도) 정하는 설정. 고도는 StandardMaterial3D</li><li>PBR(Physically Based Rendering): 물리 기반 렌더링. 빛이 실제 재질에 반사되는 방식을 흉내 내 사실적으로 표현. 알베도(기본색), 메탈릭(금속성), 러프니스(거칠기) 값으로 조절</li><li>노멀맵(Normal Map): 표면의 법선 방향을 RGB 색으로 저장한 텍스처. 폴리곤을 늘리지 않고 울퉁불퉁한 요철과 디테일을 표현</li></ul>`]
+];
+const CH=["전체","1","2","3","4"];
+const NM={"1":"기본·좌표계","2":"2D 물리","3":"애니메이션·이펙트","4":"3D 그래픽"};
+let cur="전체",kw="",done={};
+try{done=JSON.parse(localStorage.getItem("game-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("game-done",JSON.stringify(done))}catch(e){}};
+const chips=document.getElementById("chips"),cg=document.getElementById("cg"),ql=document.getElementById("ql");
+chips.innerHTML=CH.map(c=>`<button data-c="${c}" aria-pressed="${c===cur}">${c==="전체"?"전체":NM[c]}</button>`).join("");
+const strip=s=>s.replace(/<[^>]+>/g," ");
+const hit=(ch,txt)=>(cur==="전체"||cur===ch)&&(!kw||txt.toLowerCase().includes(kw));
+function render(){
+  const cs=C.map((c,i)=>[c,i]).filter(([c])=>hit(c[0],c[1]+" "+c[2]));
+  cg.innerHTML=cs.length?cs.map(([c,i])=>`<article class="card${done[i]?" done":""}" data-i="${i}"><span class="ch">${NM[c[0]]}</span><h3>${c[1]}</h3><p class="def">${c[2]}</p><div class="row"><label class="chk"><input type="checkbox" data-k="${i}"${done[i]?" checked":""}>외웠어요</label></div></article>`).join(""):`<p class="empty">맞는 개념이 없습니다.</p>`;
+  const qs=Q.filter(q=>hit(q[0],q[1]+" "+strip(q[2])));
+  ql.innerHTML=qs.length?qs.map(q=>`<details><summary><span class="n">${NM[q[0]]}</span><span class="t">${q[1]}</span><span class="pm">+</span></summary><div class="ans">${q[2]}</div></details>`).join(""):`<p class="empty">맞는 문제가 없습니다.</p>`;
+  const n=Object.values(done).filter(Boolean).length;
+  document.getElementById("pt").textContent=`${n} / ${C.length} 외움`;
+  document.getElementById("pb").style.width=(n/C.length*100)+"%";
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.getElementById("q").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();render()});
+const hb=document.getElementById("hide");
+hb.addEventListener("click",()=>{const on=hb.getAttribute("aria-pressed")!=="true";hb.setAttribute("aria-pressed",on);hb.textContent=on?"정의 보이기":"정의 가리기";document.body.classList.toggle("hid",on);cg.querySelectorAll(".show").forEach(x=>x.classList.remove("show"))});
+cg.addEventListener("click",e=>{if(e.target.closest(".chk"))return;const c=e.target.closest(".card");if(c&&document.body.classList.contains("hid"))c.classList.toggle("show")});
+cg.addEventListener("change",e=>{const k=e.target.dataset.k;if(k==null)return;done[k]=e.target.checked;save();render()});
+document.getElementById("openall").addEventListener("click",()=>ql.querySelectorAll("details").forEach(d=>d.open=true));
+document.getElementById("closeall").addEventListener("click",()=>ql.querySelectorAll("details").forEach(d=>d.open=false));
+render();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
