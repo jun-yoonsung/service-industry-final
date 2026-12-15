@@ -27,9 +27,9 @@ pre,code{word-break:normal}
 .subj .wrap{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
 .subj .wrap::-webkit-scrollbar{display:none}
 .subj a{flex:none;white-space:nowrap}
-.bar{position:static!important}@media (pointer:coarse),(min-width:1000px){.bar{position:sticky!important;top:0}}@media (max-width:760px) and (pointer:fine){.chips button{min-height:36px!important;padding:0 12px!important;font-size:14px}}
+.bar{position:static!important}@media (min-width:1000px){.bar{position:sticky!important;top:0}}@media (max-width:760px){.chips button{min-height:36px!important;padding:0 12px!important;font-size:14px}}
 .chips{flex-wrap:wrap!important;overflow:visible!important;flex:1 1 100%!important}
-@media (pointer:coarse){.chips{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.chips::-webkit-scrollbar{display:none}.chips button{scroll-snap-align:start}}
+
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
 .totop.on{opacity:1;pointer-events:auto}
 @media(max-width:600px){
